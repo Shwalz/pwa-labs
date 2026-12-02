@@ -71,10 +71,13 @@ i przeładowujemy stronę — bez tego przeglądarka nie zapyta o lokalizację.
 | Zrzut | Co pokazuje |
 | --- | --- |
 | `screenshots/aparat.jpg` | okno aparatu pwa-elements bez kamery („No camera found” + Choose image) |
-| `screenshots/galeria.jpg` | galeria w widoku telefonu: trzy zdjęcia z podpisami (Kraków −5,5 °C, Berlin 4,9 °C, Warszawa −2,3 °C) |
-| `screenshots/open-meteo.jpg` | odpowiedź Open-Meteo dla współrzędnych Warszawy: `temperature_2m: -2.3`, ta sama wartość co pod zdjęciem |
-| `screenshots/usun-zdjecie.jpg` | `IonActionSheet` po kliknięciu zdjęcia (dla chętnych) |
+| `screenshots/galeria.jpg` | galeria w widoku telefonu (iPhone 16, 393×852): trzy zdjęcia z aparatu, pod najnowszym `52.1762, 22.2659 · -4.1 °C`; dwa starsze powstały, zanim przeglądarka dostała zgodę na lokalizację, więc nie mają podpisu |
+| `screenshots/open-meteo.jpg` | odpowiedź Open-Meteo dla tych samych współrzędnych: `temperature_2m: -4.1`, ta sama wartość co pod zdjęciem |
+| `screenshots/usun-zdjecie.jpg` | `IonActionSheet` po kliknięciu zdjęcia, na obrazkach testowych (dla chętnych) |
 | `screenshots/po-usunieciu.jpg` | galeria po usunięciu zdjęcia i przeładowaniu strony, zmiana została zapisana |
+
+Zamiast panelu Network w `open-meteo.jpg` jest sama odpowiedź serwera otwarta pod
+tym samym adresem, który buduje `getPlace`.
 
 Brakuje zrzutu z emulatora Androida: komputer, na którym powstał ten kod, nie ma
 Android Studio ani Android SDK. Projekt `android/` jest wygenerowany
