@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
-import { isPlatform } from '@ionic/react';
 import { Camera, CameraResultType, CameraSource, type Photo } from '@capacitor/camera';
 import { Capacitor } from '@capacitor/core';
 import { Directory, Filesystem } from '@capacitor/filesystem';
-import { Preferences } from '@capacitor/preferences';
 import { Geolocation } from '@capacitor/geolocation';
+import { Preferences } from '@capacitor/preferences';
+import { isPlatform } from '@ionic/react';
+import { useEffect, useState } from 'react';
 
 export type UserPhoto = {
   filepath: string;
@@ -16,7 +16,13 @@ export type UserPhoto = {
 
 const PHOTO_STORAGE = 'photos';
 
-export function usePhotoGallery() {
+export type PhotoGallery = {
+  photos: UserPhoto[];
+  takePhoto: () => Promise<void>;
+  deletePhoto: (photo: UserPhoto) => Promise<void>;
+};
+
+export function usePhotoGallery(): PhotoGallery {
   const [photos, setPhotos] = useState<UserPhoto[]>([]);
 
   useEffect(() => {

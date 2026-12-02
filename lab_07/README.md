@@ -15,8 +15,8 @@ npm install
 ionic serve
 ```
 
-Bez Ionic CLI: `npm run dev`. Aplikacja startuje na http://localhost:8100
-(widok telefonu: F12, potem Toggle device toolbar, Ctrl+Shift+M).
+`ionic serve` startuje na http://localhost:8100, a `npm run dev` (bez Ionic CLI)
+na http://localhost:5173. Widok telefonu: F12, potem Toggle device toolbar (Ctrl+Shift+M).
 
 Na Androidzie:
 
@@ -72,9 +72,14 @@ i przeładowujemy stronę — bez tego przeglądarka nie zapyta o lokalizację.
 | --- | --- |
 | `screenshots/aparat.jpg` | okno aparatu pwa-elements bez kamery („No camera found” + Choose image) |
 | `screenshots/galeria.jpg` | galeria w widoku telefonu: trzy zdjęcia z podpisami (Kraków −5,5 °C, Berlin 4,9 °C, Warszawa −2,3 °C) |
-| `screenshots/open-meteo.jpg` | odpowiedź Open-Meteo dla współrzędnych Warszawy — `temperature_2m: -2.3`, ta sama wartość co pod zdjęciem |
+| `screenshots/open-meteo.jpg` | odpowiedź Open-Meteo dla współrzędnych Warszawy: `temperature_2m: -2.3`, ta sama wartość co pod zdjęciem |
 | `screenshots/usun-zdjecie.jpg` | `IonActionSheet` po kliknięciu zdjęcia (dla chętnych) |
-| `screenshots/po-usunieciu.jpg` | galeria po usunięciu zdjęcia i przeładowaniu strony — zmiana została zapisana |
+| `screenshots/po-usunieciu.jpg` | galeria po usunięciu zdjęcia i przeładowaniu strony, zmiana została zapisana |
+
+Brakuje zrzutu z emulatora Androida: komputer, na którym powstał ten kod, nie ma
+Android Studio ani Android SDK. Projekt `android/` jest wygenerowany
+(`cap add android`), ma dopisane uprawnienia do lokalizacji i jest zsynchronizowany
+(`cap sync`), ale aplikacji nikt jeszcze nie uruchomił na emulatorze.
 
 ## Oddanie
 
