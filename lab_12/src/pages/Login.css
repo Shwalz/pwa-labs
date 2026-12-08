@@ -1,0 +1,12 @@
+.logowanie {
+  display: grid;
+  min-height: 100%;
+  align-content: center;
+}
+
+@media (min-width: 768px) {
+  .logowanie {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}

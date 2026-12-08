@@ -1,0 +1,50 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function zalogowany() {
+      return request.auth != null;
+    }
+
+    match /expenses/{expenseId} {
+      allow read, update, delete: if zalogowany() && resource.data.ownerId == request.auth.uid;
+      allow create: if zalogowany() && request.resource.data.ownerId == request.auth.uid;
+    }
+
+    match /groups/{groupId} {
+      function czlonek() {
+        return zalogowany() && request.auth.uid in resource.data.members;
+      }
+
+      function dolaczaSiebie() {
+        return zalogowany()
+          && !(request.auth.uid in resource.data.members)
+          && request.resource.data.members == resource.data.members.concat([request.auth.uid])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'memberNames']);
+      }
+
+      allow read: if czlonek();
+      allow create: if zalogowany()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.members == [request.auth.uid];
+      allow update: if czlonek() || dolaczaSiebie();
+      allow delete: if zalogowany() && resource.data.ownerId == request.auth.uid;
+
+      match /expenses/{expenseId} {
+        allow read, write: if zalogowany()
+          && request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.members;
+      }
+    }
+
+    match /joinCodes/{code} {
+      allow get: if zalogowany();
+      allow list: if false;
+      allow create: if zalogowany() && request.resource.data.ownerId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /users/{userId} {
+      allow read, write: if zalogowany() && request.auth.uid == userId;
+    }
+  }
+}
